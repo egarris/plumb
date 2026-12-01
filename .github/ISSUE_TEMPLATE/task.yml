@@ -1,0 +1,59 @@
+# Commit as .github/ISSUE_TEMPLATE/task.yml
+name: Task
+description: A plan card with testable acceptance criteria
+title: "[Mx-yy] "
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What this card is for, and what stays broken or unknown without it.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What's in, and anything explicitly out.
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Each one testable. Someone else could check it without asking you.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Artifacts
+      description: Files, reports, or links this card produces.
+  - type: dropdown
+    id: implementation
+    attributes:
+      label: Implementation
+      options:
+        - Coding agent, reviewed line by line
+        - By hand (core logic written without a coding agent)
+    validations:
+      required: true
+  - type: input
+    id: blocked_by
+    attributes:
+      label: Blocked by
+      placeholder: "#12, #14"
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate (hours)
+    validations:
+      required: true

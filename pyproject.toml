@@ -1,0 +1,35 @@
+[project]
+name = "plumb-agent"
+version = "0.1.0"
+description = "An incident investigation agent for the OpenTelemetry demo, built evals-first."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+plumb = "cli.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent", "cli", "evals"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# plan/ holds the planning tooling provided with the plan, kept as delivered.
+extend-exclude = ["plan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]

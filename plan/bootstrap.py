@@ -139,6 +139,8 @@ def acceptance_criteria(card: dict) -> list[str]:
 
 def render_body(card: dict, cards: dict[str, dict], numbers: dict[str, int]) -> str:
     parts = [by_hand_callout(card)] if card.get("by_hand") else []
+    if card.get("background"):
+        parts += ["## Background", card["background"].strip()]
     parts += ["## Why", card["why"].strip()]
     if card.get("scope") or card.get("out_of_scope"):
         parts.append("## Scope")
@@ -250,6 +252,8 @@ def render_card_md(card: dict) -> list[str]:
            f"*{', '.join(card['labels'])} · {card['hours']:g} h · blocked by {deps}*", ""]
     if card.get("by_hand"):
         out += [by_hand_callout(card), ""]
+    if card.get("background"):
+        out += ["**Background**", "", card["background"].strip(), "", "**Why**", ""]
     out += [card["why"].strip(), ""]
     if card.get("scope"):
         out += ["**Scope**", "", bullets(card["scope"]), ""]
